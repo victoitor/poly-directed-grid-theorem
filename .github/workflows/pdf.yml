@@ -1,0 +1,28 @@
+# Builds the paper and publishes it as the file of the release "current".
+name: PDF
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', '.github/workflows/pdf.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: pdf
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: |
+          docker run --rm -v "$PWD/src:/src" -w /src texlive/texlive:latest \
+            latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+          cp src/main.pdf poly-directed-grid-theorem.pdf
+      - name: Publish
+        run: |
+          gh release view current || gh release create current --target "$GITHUB_SHA" --title "Current version of the paper" --notes ""
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/current" -f sha="$GITHUB_SHA" -F force=true
+          gh release upload current poly-directed-grid-theorem.pdf --clobber
+          gh release edit current --notes "Built from commit $GITHUB_SHA."
