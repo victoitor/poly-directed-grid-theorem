@@ -11,9 +11,7 @@ On this page we keep up-to-date information on our ongoing project: a human-frie
 
 ## Lean verification
 
-We will release a complete Lean verification as an archive *(link coming soon)*.
-
-We currently have a Lean verification that assumes 24 results taken from other papers and books. It covers every claim outside the illustrated overview, except for running-time bounds.
+We have a Lean verification that assumes 24 results taken from other papers and books. It covers every claim outside the illustrated overview, except for running-time bounds.
 
 The paper keeps evolving, and each Lean verification applies to one specific version of it. We mark that version of the paper and its Lean proofs with the same tag in the two repositories:
 
