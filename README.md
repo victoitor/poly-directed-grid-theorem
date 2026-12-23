@@ -6,7 +6,7 @@ On this page we keep up-to-date information on our ongoing project: a human-frie
 
 ## Paper
 
-- **Current version:** the latest version of the paper is available at *(link coming soon)*.
+- **Current version:** the latest version of the paper is available [here (PDF)](https://github.com/victoitor/poly-directed-grid-theorem/releases/download/current/poly-directed-grid-theorem.pdf). It is rebuilt whenever the paper changes in this repository.
 - [**arXiv version:**](https://arxiv.org/abs/2611.34710) We will submit updated versions only after major changes.
 
 ## Lean verification
