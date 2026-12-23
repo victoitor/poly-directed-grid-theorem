@@ -318,14 +318,16 @@ In this paper we show that $f$ can be chosen to be a polynomial, by proving the 
 
 \needspace{6\baselineskip}
 \begin{theorem}[A polynomial Directed Grid Theorem]\label{thm:grid-main}
-  There exists a function $f \colon \NN \to \NN$ with $f(k) = \Ocal(k^{20\,031\,568})$ such that any digraph $D$ with $\dtw(D) \ge f(k)$ contains the cylindrical grid of order $k$ as a butterfly minor.
+  There exists a function $f \colon \NN \to \NN$ with $f(k) = \Ocal(k^{20\,031\,568})$ such that, for every integer $k\ge2$, any digraph $D$ with $\dtw(D) \ge f(k)$ contains the cylindrical grid of order $k$ as a butterfly minor.
   % is a polynomial $p$ of degree $20\,031\,568$ with positive leading coefficient, defined in~\eqref{eq:pk}, such that, for every integer $k\ge2$, every digraph $D$ with directed treewidth $\dtw(D)\ge p(k)$ contains the cylindrical grid $G_k$ of order $k$ as a butterfly minor.
 \end{theorem}
 
 We remark that our goal was to obtain a polynomial bound, and we made no attempt to optimize its degree.
 The best known lower bound for the function $f$ is $f(k)=\Omega(k^2\log k)$.
 This follows from the undirected lower bound of \textcite{RST94}, by replacing each edge by two opposite arcs (see \zcref{prop:grid-lower-bound}).
-By a remark of \textcite[Section~6]{HKMM26b}, \zcref{thm:grid-main} also answers their questions~6.2 and~6.4 on webs affirmatively.
+By a remark of \textcite[Section~6]{HKMM26b}, \zcref{thm:grid-main} also answers their questions~6.2 and~6.4 on webs positively, where we restrict the answer to Question~6.4 to the case $c\ge h$.
+This question asks for a web with at least $h$ horizontal paths, which form a weakly $c$-minimal linkage with respect to its vertical paths (see~\cite[Definition~2.5]{HKMM26b}).
+If we keep only $h$ horizontal paths of the web that they construct in a cylindrical grid~\cite[Observation~6.1]{HKMM26b}, then these paths form a minimal linkage with respect to the vertical paths, which is weakly $h$-minimal by~\cite[Observation~2.6]{HKMM26b}.
 
 We now turn to Younger's conjecture~\cite{Younger73}.
 It concerns the maximum number $\nu(D)$ of disjoint cycles in a digraph $D$ and the minimum size $\tau(D)$ of a feedback vertex set of $D$ (see \zcref{def:nu-tau}), and it asserts that $\tau(D)$ is bounded from above by a function of $\nu(D)$.
@@ -334,7 +336,7 @@ The first elementary bound is due to \textcite{HKMM24}, and in the full version~
 \[
   \tau(D)\le\nu(D)\,f\bigl(\nu(D)+1\bigr),
 \]
-where $f$ is the function defined in \zcref{thm:grid-main}. This is a polynomial bound of order $\mathcal{O}\bigl(\nu(D)^{20\,031\,569}\bigr)$; see \zcref{cor:younger}.
+where $f$ is the polynomial that we construct in \zcref{sec:main} to prove \zcref{thm:grid-main}. This is a polynomial bound of order $\mathcal{O}\bigl(\nu(D)^{20\,031\,569}\bigr)$; see \zcref{cor:younger}.
 We deduce this inequality from \zcref{thm:grid-main} and the cycle-packing inequality $\tau(D)\le(\dtw(D)+1)\nu(D)$ of \textcite[conference version, Lemma~3]{MMPRS22}, which we reprove for completeness in \zcref{prop:cycle-packing}.
 
 For relaxed packings, polynomial bounds were already known.
@@ -347,15 +349,16 @@ Note that their result concerns arc-disjoint cycles in Eulerian digraphs, wherea
 Beyond cycles, in fact our results yield polynomial packing-covering bounds for every fixed strongly connected digraph that is a butterfly minor of a cylindrical grid (see \zcref{cor:strong-pattern}).
 To this end, we repeat with \zcref{thm:grid-main} the deduction that \textcite{AKKW16} made from the Directed Grid Theorem, in the quantitative form of~\cite[Theorem~1.6]{HKMM26b}.
 
-Our result also has algorithmic consequences, through the typical win-win approach according to large and small directed treewidth. For instance, for fixed $k$ and $\ell$, we can find $k$ disjoint directed cycles of length at least $\ell$ in a digraph with $n$ vertices, or decide that none exist, in time $n^{\mathcal{O}(k\ell+f(r))}$, where $r=\max\{2,k,\lceil\ell/2\rceil\}$  and $f$ is the function defined in \zcref{thm:grid-main} (see \zcref{thm:long-cycle-algorithm}).
+Our result also has algorithmic consequences, through the typical win-win approach according to large and small directed treewidth. For instance, for fixed $k$ and $\ell$, we can find $k$ disjoint directed cycles of length at least $\ell$ in a digraph with $n$ vertices, or decide that none exist, in time $n^{\mathcal{O}(k\ell+f(r))}$, where $r=\max\{2,k,\lceil\ell/2\rceil\}$  and $f$ is the polynomial above (see \zcref{thm:long-cycle-algorithm}).
 Indeed, we try every family of $k$ disjoint paths with $\ell$ vertices each, and we delete their inner vertices.
-If the remaining digraph contains a cylindrical grid of order $r$ as a butterfly minor, then the input digraph contains the desired cycles.
-Otherwise, we find an arboreal decomposition of the remaining digraph of width bounded by a polynomial in $k+\ell$, and we use it in a linkage algorithm that decides whether the paths of the family can be closed into cycles.
+We then run the test for directed treewidth of~\cite[Theorem~2.19]{CLMS22} on the remaining digraph.
+If this test certifies that the remaining digraph has directed treewidth at least $f(r)$, then this digraph contains a cylindrical grid of order $r$ as a butterfly minor, and so the input digraph contains the desired cycles.
+Otherwise, the test gives an arboreal decomposition of the remaining digraph of width bounded by a polynomial in $k+\ell$, and we use it in a linkage algorithm that decides whether the paths of the family can be closed into cycles.
 \textcite[Section~1]{KawarabayashiK15} already observed that the Directed Grid Theorem gives, for every $\ell$, the Erd\H{o}s--P\'osa property for cycles of length at least $\ell$.
 For the algorithm of \zcref{thm:long-cycle-algorithm}, our contribution is the polynomial bound on the exponent of its running time.
 
 It is worth mentioning that, for linkage problems with prescribed terminals, polynomial bounds already follow from brambles of constant congestion, without passing through the grid.
-We say that a digraph is \emph{$(k,c)$-linked} if, for all vertices $s_1,t_1,\dots,s_k,t_k$, it has paths $P_1,\dots,P_k$ such that each $P_i$ runs from $s_i$ to $t_i$ and every vertex lies on at most $c$ of them.
+We say that a digraph is \emph{$(k,c)$-linked} if, for all pairwise distinct vertices $s_1,t_1,\dots,s_k,t_k$, it has paths $P_1,\dots,P_k$ such that each $P_i$ runs from $s_i$ to $t_i$ and every vertex lies on at most $c$ of them.
 \textcite{CCLS25} proved Menger-like dualities and deduced that every $k$-strongly connected digraph with a bramble of congestion $c\ge2$ and size at least $2k(ck-c+2)+c(k-1)$ is $(k,c)$-linked, improving a result of \textcite{EMW17}.
 \textcite{LS26} made the bramble construction of~\cite{MPRS22} run in polynomial time when a path system is given.
 They deduced that there is a polynomial $g$ such that every $g(k)$-strongly connected digraph is $(k,8)$-linked.
@@ -391,7 +394,7 @@ We follow the three-stage framework of \textcite{HKMM26a,HKMM26b}.
 Namely, we prove the following polynomial versions of~\cite[Theorem~9.9]{HKMM26a} (Stage~1) and of~\cite[theorems~1.2 and~3.18]{HKMM26b} (Stage~2 and Stage~3, respectively).
 
 \begin{theorem}[Stage~1, simplified]\label{thm:intro-stage1}
-  There exists a function $g \colon \NN \times \NN \to \NN$ with $g(w, \ell) = \Ocal(w^{4512} \ell^{5164})$ such that any digraph $D$ with $\dtw(D) \ge g(w, \ell)$ contains a good path of well-linked sets of width $w$ and length $\ell$.
+  There exists a function $g \colon \NN \times \NN \to \NN$ with $g(w, \ell) = \Ocal(w^{4512} \ell^{5164})$ such that, for all integers $w,\ell\ge1$, any digraph $D$ with $\dtw(D) \ge g(w, \ell)$ contains a good path of well-linked sets of width $w$ and length $\ell$.
   % Let $w,\ell\ge1$ be integers.
   % There is a number
   % \[
@@ -401,7 +404,8 @@ Namely, we prove the following polynomial versions of~\cite[Theorem~9.9]{HKMM26a
 \end{theorem}
 
 \begin{theorem}[Stage~2, simplified]\label{thm:intro-stage2}
-  There exist two functions $w', \ell' \colon \NN \times \NN \to \NN$ with $w'(w, \ell) = \Ocal(w^{29} \ell^{30})$ and $\ell'(w, \ell) = \Ocal(w^{23} \ell^{24})$ such that any digraph $D$ containing a good path of well-linked sets of width at least $w'(w, \ell)$ and length at least $\ell'(w, \ell)$ contains a cycle of well-linked sets of width $w$ and length $\ell$.
+  There exist two functions $w', \ell' \colon \NN \times \NN \to \NN$ with $w'(w, \ell) = \Ocal(w^{29} \ell^{30})$ and $\ell'(w, \ell) = \Ocal(w^{23} \ell^{24})$ such that the following holds for all integers $w\ge1$ and $\ell\ge2$.
+  Every digraph $D$ containing a good path of well-linked sets of width at least $w'(w, \ell)$ and length at least $\ell'(w, \ell)$ contains a cycle of well-linked sets of width $w$ and length $\ell$.
   % There are polynomials $r_2(w,\ell)=\Theta(w^{20}\ell^{20})$, $w_2'(w,\ell)=\Theta(w^{29}\ell^{30})$, and $\ell_2'(w,\ell)=\Theta(w^{23}\ell^{24})$ such that, for all integers $w\ge1$ and $\ell\ge2$, we have $r_2(w,\ell)\le w_2'(w,\ell)$ and the following holds.
   % Let $(\Scal,\Pcal)$ be a path of well-linked sets of width at least $w_2'(w,\ell)$ and length $\ell'\ge\ell_2'(w,\ell)$ in a digraph $D$, with clusters $S_0,\dots,S_{\ell'}$.
   % If $\Kcal$ is a linkage of order at least $r_2(w,\ell)$ from $B(S_{\ell'})$ to $A(S_0)$, which may meet the path arbitrarily, then the union of $(\Scal,\Pcal)$ and of the paths of $\Kcal$ contains a cycle of well-linked sets of width $w$ and length $\ell$.
@@ -409,7 +413,8 @@ Namely, we prove the following polynomial versions of~\cite[Theorem~9.9]{HKMM26a
 \end{theorem}
 
 \begin{theorem}[Stage~3, simplified]\label{thm:intro-stage3}
-  There exist two functions $w\colon \NN \to \NN$ and $\ell \colon \NN \to \NN$ with $w(k) = \Ocal(k^{20})$ and $\ell(k) = \Ocal(k^{58})$ such that any digraph containing a cycle of well-linked sets of width at least $w(k)$ and length at least $\ell(k)$ contains the cylindrical grid of order $k$ as a butterfly minor.
+  There exist two functions $w\colon \NN \to \NN$ and $\ell \colon \NN \to \NN$ with $w(k) = \Ocal(k^{20})$ and $\ell(k) = \Ocal(k^{58})$ such that the following holds for every integer $k\ge2$.
+  Every digraph containing a cycle of well-linked sets of width at least $w(k)$ and length at least $\ell(k)$ contains the cylindrical grid of order $k$ as a butterfly minor.
   % are polynomials $w_3$ and $\ell_3$ with positive leading coefficients, of degrees $20$ and $58$, respectively, such that the following holds for every integer $k\ge2$.
   % The numbers $w_3(k)$ and $\ell_3(k)$ are positive integers with $\ell_3(k)\ge2$, and every cycle of well-linked sets of width at least $w_3(k)$ and length at least $\ell_3(k)$ contains the cylindrical grid $G_k$ as a butterfly minor.
 \end{theorem}
@@ -436,7 +441,8 @@ We state each of them as a proposition, with its exact source and without proof,
   \item The lemma of \textcite[(4.6)]{ReedRST96} that, in an acyclic digraph, a path that meets $r(r+1)/2$ disjoint paths yields a path whose intersection with each of $r$ of them is a path (see \zcref{prop:rrst-column}).
   \item For the directed lower bound in \zcref{prop:grid-lower-bound}, the undirected lower bound of \textcite{RST94} and the fact that directed treewidth generalizes treewidth~\cite[(2.1)]{Johnson2001} (see \zcref{prop:rst-lower,prop:dtw-bidirected}).
   \item For the packing-covering bounds in \zcref{sec:main-patterns}, the packing-covering lemma of~\cite[Lemma~4.2]{AKKW16} (see \zcref{prop:akkw}).
-  \item For the algorithms in \zcref{sec:algorithms}, the width test of~\cite[Theorem~2.19]{CLMS22} together with the haven bound~\cite[(3.1)]{Johnson2001}, and the linkage algorithm of~\cite[(4.8)]{Johnson2001}, with the corrections of its addendum~\cite{JRSTadd} (see \zcref{prop:clms-width-test,prop:haven-dtw,prop:jrst-linkage}).
+  \item For the algorithms in \zcref{sec:algorithms}, the width test of~\cite[Theorem~2.19]{CLMS22} together with the haven bound~\cite[(3.1)]{Johnson2001}, and the linkage algorithm of~\cite[(4.8)]{Johnson2001}, which we run on a decomposition produced by this width test (see \zcref{prop:clms-width-test,prop:haven-dtw,prop:jrst-linkage}).
+    This choice relies on a property of these decompositions that follows from the proofs of~\cite[(3.3)]{Johnson2001} and~\cite[Theorem~2.17]{CLMS22}, as we explain at the end of \zcref{sec:algorithms}.
 \end{itemize}
 Following the proof of~\cite[Lemma~4.2]{AKKW16}, we reprove the cycle-packing inequality $\tau(D)\le(\dtw(D)+1)\nu(D)$ of~\cite[conference version, Lemma~3]{MMPRS22} (see \zcref{prop:cycle-packing}), which we use in \zcref{cor:younger}.
 We also adapt some further results of~\cite{HKMM26a,HKMM26b} to the form that we need.
@@ -494,7 +500,7 @@ In \zcref{sec:time,sec:chains,sec:density,sec:anchor}, we develop the shared mac
 In \zcref{sec:prep,sec:geo,sec:embed,sec:stage1}, we prove Stage~1, following \zcref{step:prep-ears,step:prep-nodes,step:geodesics,step:dense-pair,step:sparse}.
 In \zcref{sec:stage2}, we prove Stage~2 (\zcref{step:slab,step:stage2-close}), and in \zcref{sec:stage3}, we prove Stage~3 (\zcref{step:s3-assembly,step:s3-buffers,step:s3-close}).
 In \zcref{sec:main}, we compose the bounds (\zcref{step:count}) and derive the polynomial packing-covering consequences.
-Finally, in \zcref{sec:algorithms}, we present the algorithmic consequences of our results.
+Finally, in \zcref{sec:algorithms}, we present the algorithmic consequences of our results, and we briefly discuss the correctness of~\cite[(4.4)]{Johnson2001} and of the addendum~\cite{JRSTadd} to that article.
 %%%%%% end chunks/01-intro.tex
 
 %
@@ -598,10 +604,10 @@ The layers of the routing temporal digraph~\cite[Definition~6.3]{HKMM26a} are th
 Our clocks extend this idea: time may also change along the second linkage, and we obtain it directly from minimality, from distances, or from acyclicity, with polynomial bounds, whereas in~\cite{HKMM26a} the order comes from a split or a segmentation, as explained above.
 
 
-We recall that, by \zcref{cor:younger}, the main result of this paper also implies a polynomial bound for Younger's conjecture. It is worth mentioning that, as an intermediate step toward obtaining the results of this paper, we obtained a new proof of Younger's conjecture with a polynomial bound.\footnote{We note that the degree of the polynomial in this proof of Younger's conjecture is considerably smaller than that of the polynomial that we obtain in this paper.} One of the key ideas of that proof was to define a clock after the deletion of a minimum feedback vertex set, which leaves an acyclic digraph  that contains the two linkages whose density the proof uses. A topological order of their union is then a clock for free: every path of the two linkages runs forward in time, and every interval of time meets every path in one subpath.
+We recall that, by \zcref{cor:younger}, the main result of this paper also implies a polynomial bound for Younger's conjecture. It is worth mentioning that, as an intermediate step toward obtaining the results of this paper, we obtained, in an unpublished manuscript, a new proof of Younger's conjecture with a polynomial bound. One of the key ideas of that proof was to define a clock after the deletion of a minimum feedback vertex set, which leaves an acyclic digraph  that contains the two linkages whose density the proof uses. A topological order of their union is then a clock for free: every path of the two linkages runs forward in time, and every interval of time meets every path in one subpath.
 
 
- The clocks in the current manuscript grew out of this clock-based proof. However, in the proof of the Directed Grid Theorem, the two linkages need not lie in an acyclic part of the digraph, and their union may contain cycles, in which case it has no topological order. Hence, for the main result of this paper, we need a much more sophisticated system of clocks. Namely, we use three clocks, obtained from minimality, from distances, and from acyclicity, all feeding one density theorem. In the first two clocks, time runs forward along one linkage and backward along the other, up to small exceptional sets in the case of the first clock. In the third clock, time runs forward along both linkages.
+ The clocks in this paper grew out of this clock-based proof. However, in the proof of the Directed Grid Theorem, the two linkages need not lie in an acyclic part of the digraph, and their union may contain cycles, in which case it has no topological order. Hence, for the main result of this paper, we need a much more sophisticated system of clocks. Namely, we use three clocks, obtained from minimality, from distances, and from acyclicity, all feeding one density theorem. In the first two clocks, time runs forward along one linkage and backward along the other, up to small exceptional sets in the case of the first clock. In the third clock, time runs forward along both linkages.
 
 \begin{itemize}
   \item \emph{First clock: residual cuts of a minimal linkage} (\zcref{sec:time}).
@@ -982,7 +988,7 @@ In the figure, dashed arrows show where the shared machinery of \zcref{step:dens
       % 8.175 (gap 0.3); lanes of \zcref{step:sparse} and \zcref{step:dense-pair}: text widths 4.5 and 5.52, centers 2.37 and 7.92 (gap 0.3). The decision
       % diamonds are 5.55 wide, centered between the lanes below them, with their side corners above the lane centers.
       % Full-width boxes (Input, Cycle, Steps 11, 12 and 13, Main theorem): text width 14.31, center 7.275; Escape hatch
-      % (text width 3.0) and \zcref{step:stage2-close} (text width 10.82) share one row. Shared machinery: text width 2.6, center 12.97,
+      % (text width 4.9) and \zcref{step:stage2-close} (text width 8.92) share one row. Shared machinery: text width 2.6, center 12.97,
       % inside a frame from 11.395 to 14.55; the gutter between x = 10.8 and the frame carries the dashed arrow from
       % \zcref{step:return} to \zcref{step:dense-pair} (x = 11.1). The stage brackets lie left of x = 0.
       % ================= Stage 1 =================
@@ -1016,9 +1022,9 @@ In the figure, dashed arrows show where the shared machinery of \zcref{step:dens
       % ================= Stage 2 =================
       \node[fs=10.56cm, below=of gp] (s9) {\textbf{\zcref{step:slab}.} Base path in normal form; forward paths; rows from the
       return linkage, minimal against base path and forward paths; cuts $\Rightarrow$ slices $\Rightarrow$ slab.};
-      \node[fg=3.0cm, anchor=north west] (esc) at ($(s9.south west)+(0,-2.4mm)$) {\textbf{Escape hatch:} $3w$\\ rows
-      leave or avoid\\ a band $\Rightarrow$ a cycle.};
-      \node[fs=10.82cm, anchor=north east] (s10) at (14.55,0 |- esc.north) {\textbf{\zcref{step:stage2-close}.} In the slab: hole
+      \node[fg=4.9cm, anchor=north west] (esc) at ($(s9.south west)+(0,-2.4mm)$) {\textbf{Escape hatch:} $3w$ rows
+      avoid a band, or leave it for good at an output of its last cluster $\Rightarrow$ a cycle.};
+      \node[fs=8.92cm, anchor=north east] (s10) at (14.55,0 |- esc.north) {\textbf{\zcref{step:stage2-close}.} In the slab: hole
         (sweeps) or dense (minimal pairs) $\Rightarrow$ new path of width $3w$, entered along one family, missed by the other;
       return walks around the slab, congestion $\le3$; Menger.};
       \path let \p1=(esc.south), \p2=(s10.south) in coordinate (m3) at (7.275,{min(\y1,\y2)-2.4mm});
@@ -1109,7 +1115,8 @@ We do not describe here the consequences derived in \zcref{sec:main-younger,sec:
 
 % ------------------------------------------------------------------
 \step{linked-set}{Large directed treewidth gives a linked set on a path}
-\stmt{If $\dtw(D)\ge3(N+1)(\lfloor N/2\rfloor+1)-4$ (about $\frac32N^2$), then $D$ has a path $P$ and a linked set $A\subseteq V(P)$ with $|A|=N$.}
+\stmt{Let $N\ge2$ be an integer.
+If $\dtw(D)\ge3(N+1)(\lfloor N/2\rfloor+1)-4$ (about $\frac32N^2$), then $D$ has a path $P$ and a linked set $A\subseteq V(P)$ with $|A|=N$.}
 \idea{We obtain $P$ and $A$ from two results of \textcite{CLMS22}, combined as in~\cite[Proposition~3.5]{CLNS26}.
   The second of these results is an algorithmic version of the construction of \textcite[lemmas~4.3 and~4.4]{KawarabayashiK15}, who found a path through a bramble and a linked set on this path.
   For this construction, they adapted an approach from their earlier article~\cite{KK14}, and this approach is based on the work of \textcite{RW12}.
@@ -1143,7 +1150,8 @@ Stage~1 is the case $H=\Hwl$, since every expansion of $\Hwl$ contains a good pa
   These slots are the \hyperref[def:windowed]{windows of a web} whose \emph{lines} are the paths of one linkage and whose \emph{crossers} are the parts of the other linkage inside the windows.
   We also cut every line into \emph{pieces}, each of which is met by few crossers.
   Each crosser lists the lines that it meets in the order of first contact, and once we prune the ordered pairs of lines that few crossers see, the crosser and its list form a \hyperref[def:chain]{chain}.
-  In a chain, $w_0$ crossers of the window run from every line to every later line, and so, inside the window, the earlier lines of the chain are well-linked to its later lines.
+  In a chain, $w_0$ crossers of the window run from every line to every later line.
+  Hence, the vertices where any $w_0$ earlier lines of the chain enter the window are well-linked, inside the window, to the vertices where any $w_0$ later lines leave it.
   There are two orientations, in which the two linkages exchange the roles of lines and crossers.
   By a weighted count, we show that in one of them there are $L+1$ chains, in increasing windows, such that the later lines of each chain contain $w_0$ earlier lines of the next one.
   Inside each of these windows except the first and the last, we build a cluster, and the shared lines join consecutive clusters.
@@ -1646,10 +1654,10 @@ We call these linkages the \hyperref[def:node-system]{\emph{pair linkages of ord
 \idea{If $\Xi$ has a highly connected subgraph, we are in the \emph{open outcome} (see \zcref{fig:ov-prep-outcomes}a), in which $n$ segments of this subgraph are the nodes and its other segments are \emph{relays}.
   A set $Y$ of fewer than $g$ vertices spoils too few relays and ears to block every route through this subgraph, so we obtain the pair linkages by \hyperref[prop:menger]{Menger's Theorem}.
   Otherwise, $\Xi$ has a large independent set, and we are in the \emph{closed outcome} (see \zcref{fig:ov-prep-outcomes}b), in which randomly chosen ears close into disjoint cycles through the light blocks.
-  Some vertices of $A$ on these blocks serve as \emph{portals}, and we join the portals of each cycle to those of every other cycle by a \emph{portal linkage} that is \hyperref[def:minimal]{minimal} with respect to the cycles.
+  Some vertices of $A$ on these blocks serve as \emph{portals}, and we join the portals of each cycle to those of every other cycle by a \emph{portal linkage} that is \hyperref[def:minimal]{minimal} with respect to the cycles, each cut open into a path.
   By the \hyperref[lem:dense-anchored]{dense step}, few cycles meet each portal linkage heavily.
   With the \hyperref[prop:lll]{Local Lemma}, we then select the nodes among the cycles so that no two nodes share a cycle and the portal linkage of each required pair meets no other node heavily.
-  In the open outcome, the heads and tails that make the pair linkages anchored are unused pieces of the back-linkages, and in the closed outcome, they are unused pieces of the portal linkages.
+  In the open outcome, the heads and tails that make the pair linkages anchored are the parts of the back-linkages before and after the ears, and in the closed outcome, they are unused pieces of the portal linkages.
   These heads and tails also anchor reroutings with the same terminals.
 
   Node systems play the role of the path systems of \textcite[Definition~4.5]{KawarabayashiK15} and of the strong systems of~\cite[Definition~5.1]{CLNS26}.
@@ -1838,7 +1846,8 @@ The selection of the cycles follows~\cite[Lemma~4.7]{KawarabayashiK15}, in the f
 
 % ------------------------------------------------------------------
 \step{geodesics}{Common geodesics}
-\stmt{We apply the preparation with $g=nd'$, and we obtain the routing digraph $D'$ from $D$ by deleting the carriers $D_1,\dots,D_n$ of the node system and by splitting the terminals of the pair linkages into start and end copies.
+\stmt{We apply the preparation with $g=nd'$, where $d'$ is defined in row~(P4) of \zcref{tab:params}.
+  We obtain the routing digraph $D'$ from $D$ by deleting the carriers $D_1,\dots,D_n$ of the node system and by splitting the terminals of the pair linkages into start and end copies.
   For each required pair $(x,y)$, the linkage $\Ccal_{xy}$ lifts to $D'$, and the starts and the ends of the lifted linkage form the terminal sets $S^+_{xy}$ and $S^-_{xy}$ of the pair.
   There are $q\le n$ required pairs, so with weight $1/g$ on each path of the lifted linkages, every vertex carries load at most $q/g$.
   By linear-programming duality, we obtain a common positive vertex length $\omega$ for which each pair has a linkage $\Gcal'_{xy}$ of $d'$ shortest paths between its terminal sets.
@@ -2001,7 +2010,7 @@ By \hyperref[prop:menger]{Menger's Theorem}, we then find a linkage of $d'$ shor
 
 % ------------------------------------------------------------------
 \step{dense-pair}{A dense pair: a clock that is monotone along both linkages}
-\stmt{Two geodesic linkages $\Gcal'_{xy}$ and $\Gcal'_{x'y'}$, where the four nodes $x,y,x',y'$ are distinct, form a \emph{dense pair} if at least $\theta d'^2$ pairs of their paths meet in $D'$.
+\stmt{Two geodesic linkages $\Gcal'_{xy}$ and $\Gcal'_{x'y'}$, where the four nodes $x,y,x',y'$ are distinct, form a \emph{dense pair} if at least $\theta d'^2$ pairs of their paths meet in $D'$, for the density $\theta$ of row~(P2) of \zcref{tab:params}.
   We call the paths of $\Gcal'_{xy}$ the \emph{rows} and those of $\Gcal'_{x'y'}$ the \emph{columns}.
   For a dense pair, let $\varphi=d_\omega(S^+_{xy},\cdot)$ be the distance from $S^+_{xy}$, let $\psi=d_\omega(\cdot,S^-_{x'y'})$ be the distance to $S^-_{x'y'}$, and let $\Phi=\varphi+\psi$.
   Then $\Phi$ is non-decreasing along the rows and non-increasing along the columns, and the union of the two linkages is acyclic within each finite level of $\Phi$.
@@ -2399,11 +2408,12 @@ Then either their union contains the desired cycle of well-linked sets, or two a
   We can then route linkages in the base path between \emph{spaced} sets of terminals, whose indices differ pairwise by at least two, as in~\cite[Lemma~8.8(N4)]{HKMM26a}.
   Next, we choose many \emph{forward paths} through the base path, and we reroute $\Kcal$ into \emph{rows}, minimizing first the arcs outside the base path and then those outside the forward paths.
   We use the first minimality for the cuts below, and the second one for the clock of the dense case in \zcref{step:stage2-close}.
-  If $3w$ rows avoid a \emph{band} of $\ell$ consecutive clusters, or leave it for good, then these rows close a cycle directly, by the argument that also ends \zcref{step:stage2-close}: Menger's Theorem applied to walks of bounded congestion.
+  If $3w$ rows avoid a \emph{band} of $\ell$ consecutive clusters, or if each of them leaves it for good at an output of the last cluster of the band, then these rows close a cycle directly.
+  In both cases, we use the argument that also ends \zcref{step:stage2-close}: Menger's Theorem applied to walks of bounded congestion.
   Since the rows are minimal with respect to the base path, we obtain, as in \zcref{step:density}, nested cuts that are ordered along the rows.
-  A \hyperref[def:slice]{\emph{slice}} at an index $m$ is an approximate cut with at most $2r_2$ cut vertices: it separates the clusters on the two sides of $m$, except for at most $2r_2$ clusters on each side.
+  A \hyperref[def:slice]{\emph{slice}} at an index $m$ is an approximate cut with at most $2r_2$ cut vertices: it separates the clusters of index at most $m$ from those of index at least $m+3$, except for at most $2r_2$ clusters on each side.
   Each slice that we use is one of these cuts, or a \emph{splice} of two consecutive cuts, which follows the first one up to the index $m$ and the second one above $m$.
-  A splice need not be ordered along every row, but the rows along which it is not ordered leave a band of $\ell$ clusters ending at $m$ for good, as in the second case above.
+  A splice need not be ordered along every row, but the rows along which it is not ordered leave a band of $\ell$ clusters ending at $m$ for good, at outputs of $S_m$, as in the second case above.
   Along the base path, we place \hyperref[def:layout]{\emph{windows}} made of bands of $\ell$ consecutive clusters, and we group consecutive windows into \emph{stretches}, which are separated by \emph{spacers}.
   Unless one of the two cases above closes a cycle, there is a slice in each spacer, and most rows meet the required bands in the first and the last stretch.
   The first and the last slice bound the \hyperref[def:slab]{slab}, as shown in \zcref{fig:ov-stage2-slab}, and we \emph{retain} the forward paths that avoid the cut vertices of these two slices.
@@ -2913,7 +2923,7 @@ Every path of well-linked sets of width at least $W(K)$ with at least $C(K)$ clu
   Bijections realized in two consecutive runs compose to a bijection realized in their union (see \zcref{lem:s3-join-pairings}).
   Read in a local order, a realized bijection becomes a permutation, its \emph{pattern}, as illustrated in \zcref{fig:ov-s3-routing}.
 
-  Consider a run of clusters, and let $<_j$ be the local order of its first cluster $S_j$.
+  Consider a run of $4p-3$ clusters, and let $<_j$ be the local order of its first cluster $S_j$.
   A \hyperref[def:s3-long-pair]{\emph{long pair}} consists of two labels that are consecutive in the local order of some cluster of the run, but are neither consecutive nor close to the ends in $<_j$.
   We distinguish two cases, depending on whether the run has a long pair.
   This case distinction adapts the one of~\cite[Fact~4.1 and Lemma~4.2]{Lehtonen20}.
@@ -3236,8 +3246,8 @@ We use the following elementary facts about subpaths.
   \end{enumerate}
 \end{observation}
 
-We remark that the first assertion holds for arcs as well as for vertices, since a subpath contains every arc of the ambient path between its vertices.
-The second assertion follows by listing the vertices in path order.
+We remark that the equalities in~\zcref[noname]{item:subpath-sub} hold for arcs as well as for vertices, since a subpath contains every arc of the ambient path between its vertices.
+We obtain~\zcref[noname]{item:subpath-ordered} by listing the vertices in path order.
 
 The digraph $D^\rev$ arises from $D$ by reversing all arcs, and similarly $F^\rev\subseteq D^\rev$ arises from a subgraph $F$ of $D$.
 For a walk $Q$ of $D$, we denote by $Q^\rev$ the walk of $D^\rev$ that traverses the vertices of $Q$ in the reverse order.
@@ -3276,7 +3286,7 @@ For $u=v$, the trivial path $u$ is the required path.
 A vertex $v$ is \emph{reachable} from a vertex $u$ in a digraph if the digraph contains a path from $u$ to $v$, and from a vertex set $U$ if it is reachable from a vertex of $U$.
 In particular, every vertex is reachable from itself.
 By \zcref{obs:walk-path}, $v$ is reachable from $u$ if and only if the digraph contains a walk from $u$ to $v$.
-A digraph is \emph{strongly connected} if it contains a path from $u$ to $v$ for every ordered pair $(u,v)$ of its vertices, and its \emph{strong components} are its maximal strongly connected induced subgraphs.
+A digraph is \emph{strongly connected} if it has at least one vertex and contains a path from $u$ to $v$ for every ordered pair $(u,v)$ of its vertices, and its \emph{strong components} are its maximal strongly connected induced subgraphs.
 A \emph{subdivision} of a digraph $F$ arises from $F$ by replacing every arc $uv$ by a path from $u$ to $v$, where these paths have pairwise disjoint sets of inner vertices and no inner vertex in $V(F)$.
 A subdivision of $F$ \emph{in} a digraph is a subgraph of that digraph that is isomorphic to a subdivision of $F$.
 
@@ -3762,7 +3772,7 @@ In the proof of the next lemma, the clusters of the good path correspond to the 
 
 \begin{lemma}\label{lem:read-path}
   Let $w,\ell\ge1$ be integers.
-  An $\Hwl$-expansion in a digraph $D$ contains a good path of width $w$ and length $\ell$.
+  An $\Hwl$-expansion in a digraph $D$ contains a path of well-linked sets of width $w$ and length $\ell$ that is good in $D$.
 \end{lemma}
 
 \begin{proof}
@@ -3993,11 +4003,15 @@ We end this section with a lower bound, derived from undirected graphs, on the f
 We use the minors of undirected graphs as in~\cite[Section~1.7]{Diestel17}, and the treewidth $\operatorname{tw}(U)$ of an undirected graph $U$ as in~\cite[Chapter~12]{Diestel17}.
 The \emph{underlying graph} of a digraph is the simple undirected graph obtained from it by forgetting the directions of the arcs and merging parallel edges.
 
-\textcite{RST94} showed, using graphs of large girth, that there are undirected graphs of large treewidth without large grid minors (see also the discussion in~\cite[Section~1]{CC16}).
+\textcite{RST94} announced a proof, based on graphs of large girth, that there are undirected graphs of large treewidth without large grid minors (see also the discussion in~\cite[Section~1]{CC16}).
 
-\begin{proposition}[{\cite{RST94}}]\label{prop:rst-lower}
+\begin{proposition}[{\cite[Section~1]{RST94}}]\label{prop:rst-lower}
   There is a constant $c>0$ such that, for every integer $k\ge2$, some undirected graph of treewidth at least $ck^2\log k$ has no $k\times k$ grid as a minor.
 \end{proposition}
+
+We remark that~\cite{RST94} states this bound without proof and without a range of~$k$.
+If the statement holds with the constant $c$ for every $k\ge k_0$, where $k_0\ge2$ is an integer, then it holds for every $k\ge2$ with any constant $c'\in(0,c]$ such that $c'k_0^2\log k_0\le1$.
+Indeed, for $2\le k<k_0$, we have $c'k^2\log k<c'k_0^2\log k_0\le1$, and the graph with two vertices and one edge has treewidth~$1$ and fewer than $k^2$ vertices, so it has no $k\times k$ grid as a minor.
 
 \textcite{Johnson2001} showed that directed treewidth generalizes treewidth in the following sense.
 
@@ -4463,7 +4477,7 @@ The separators underlying \zcref{lem:chain-of-cuts} were observed by \textcite[L
 Namely, if $\Rcal$ is $G$-minimal and $e\notin E(G)$ is an arc of a path $R\in\Rcal$, then $D(\Rcal\cup G)$ contains at most $|\Rcal|$ pairwise disjoint paths from the part of $R$ before $e$ to the part of $R$ after $e$.
 The proof of that lemma takes a $\st(\Rcal)$-$\en(\Rcal)$-separator of $D(\Rcal\cup G)-e$ with one vertex on each path of $\Rcal$ other than $R$, as the proof of \zcref{lem:chain-of-cuts} does.
 Bounds of this kind define the webs with bounded linkedness of~\cite[Definition~5.13]{KawarabayashiK15} and the weak minimality of \textcite[Definition~2.4]{HKMM26a}, a property that every minimal linkage has~\cite[Observation~2.5]{HKMM26a}.
-\zcref{lem:chain-of-cuts} arranges the separators of all arcs of $\Rcal$ outside $G$ in one nested chain of cuts, so that a single clock serves all these arcs.
+By \zcref{lem:chain-of-cuts}, one nested chain of cuts separates the tail of every arc of $\Rcal$ outside $G$ from its head, so that a single clock serves all these arcs.
 The cuts are the unions of final segments of a topological order of the strong components of the residual digraph, as in the description of all minimum cuts by \textcite{PicardQ80}.
 
 In undirected graphs, \textcite[proof of~(3.1)]{LeafS15} reduced the graph by induction until a linkage and a second family make up the whole graph, so that this linkage covers all vertices and is the only one between its ends.
@@ -4479,7 +4493,8 @@ Similarly, if a unique linkage covers all vertices of a graph, then there is a v
 
 In this section we introduce \emph{windowed webs}, which consist of pairwise disjoint lines that run through pairwise disjoint windows in a common order, together with a linkage inside each window whose paths, called crossers, cross the lines.
 We show that a windowed web contains a path of well-linked sets as soon as the crossers meet many lines in many windows.
-First, we show in \zcref{lem:prune} that every crosser, together with the lines that it meets, becomes a chain after the deletion of a few lines that it meets in an exceptional order.
+First, we show in \zcref{lem:prune} that every crosser, together with the lines that it meets, becomes a chain after the deletion of some lines that it meets in an exceptional order.
+Moreover, the total number of lines deleted over all crossers of a window is bounded independently of the number of these crossers.
 Then, by a counting argument (\zcref{lem:levels}), we find chains in increasing windows that share many lines in suitable positions.
 Finally, \zcref{lem:seqpath} turns such chains into a path of well-linked sets.
 We apply these results in the proof of the density theorem (\zcref{thm:density}), where the windows are slots of time, the lines are the paths of one linkage, and the crossers are the parts of the other linkage inside the slots.
@@ -5414,6 +5429,7 @@ In this subsection we combine the corollary for minimal pairs, \zcref{cor:timed-
 We remark that the hypothesis of \zcref{lem:dense-anchored} is the dense outcome of the lemma of \textcite[Lemma~4.7]{KawarabayashiK15} on cleaning path systems, in the polynomial form of~\cite[Lemma~5.11]{HKMM26a}.
 Namely, a linkage is minimal with respect to a family of paths, many of which meet many of its paths.
 In this outcome, the two lemmas provide a well-linked web~\cite[Lemma~4.7]{KawarabayashiK15} and a well-linked semi-web~\cite[Lemma~5.11]{HKMM26a}, respectively.
+Here, a semi-web~\cite[Definition~3.9]{HKMM26a} is a pair of linkages in which every path of the second meets at least a given number of paths of the first.
 In contrast, we use \zcref{cor:timed-dense} and \zcref{lem:return} to turn this outcome directly into a good path.
 %%%%%% end chunks/06-anchored.tex
 
@@ -5496,7 +5512,7 @@ All undirected graphs in this section are finite and simple.
     Row & Symbol & Definition & Depends on \\
     \noalign{\smallskip}\hline\noalign{\smallskip}
     (R1) & $\delta_0$, $\gamma_0$, $m$ & \raggedright $\delta_0:=1/(2n)$, $\gamma_0:=\gamma(4w,\delta_0)$, $m:=\max(2g,\,w^2\gamma_0^2)$ & $n$, $g$, $w$, $\ell$ \\[2pt]
-    (R2) & $N_I$, $\rho_0$ & $N_I:=128n\gamma_0m$, $\rho_0:=1/(4N_I)$ & (R1) \\[2pt]
+    (R2) & $N_I$, $\rho_0$ & $N_I:=128n\gamma_0m$, $\rho_0:=1/(4N_I)$ & $n$, (R1) \\[2pt]
     (R3) & $q_0$, $r$ & $q_0:=n+g$, $r:=8q_0N_I$ & $n$, $g$, (R2) \\[2pt]
     (R4) & $\delta_1$, $\gamma_1$ & \raggedright $\delta_1:=1/(2r)$, $\gamma_1:=\gamma(4w,\delta_1)$ & (R3), $w$, $\ell$ \\[2pt]
     (R5) & $F$ & $F:=w^2\gamma_1^2$ & (R4), $w$ \\[2pt]
@@ -6233,7 +6249,7 @@ We choose the routes with the following lemma of \textcite{RW12}, in which $\mat
 \end{proposition}
 
 We remark that all graphs in~\cite{RW12} are finite and simple, and that an $r$-coloring there is a proper coloring with $r$ colors, as in~\cite[Chapter~5]{Diestel17}.
-Since the color classes are independent, the edges with one endpoint in $V_i$, as counted in~\cite[Lemma~4.2]{RW12}, are exactly the edges with an end in $V_i$.
+Since the color classes are independent, no edge has both ends in $V_i$, so the edges with one endpoint in $V_i$, as counted in~\cite[Lemma~4.2]{RW12}, are exactly the edges with an end in $V_i$.
 
 \begin{lemma}[Embedding criterion]\label{cor:weight}
   Let $H$ be a digraph with at least one vertex, let $H_3$ be a digraph obtained from $H$ as in \zcref{lem:subcubic}, and let $n,d\ge1$ be integers.
@@ -6855,7 +6871,7 @@ See \zcref{fig:stage2-spaced} for a sketch of the proof.
       Then $S_e$ contains a linkage of order $t+1$ to $B(S_e)$ whose starts are $v$ and $t$ vertices of $A(S_e)\setminus\{v\}$.
     \item\label{item:spaced-join} Let $i_0\le i$ and $i+2\le j\le j_0$ be indices in $[0,\ell']$, and let $t\ge1$.
       Let $\Lcal_1$ be a linkage of order $t$ in $D_0[i_0,i]$ with $\en(\Lcal_1)\subseteq B(S_i)$, and let $\Lcal_2$ be a linkage of order $t$ in $D_0[j,j_0]$ with $\st(\Lcal_2)\subseteq A(S_j)$.
-      Then $D_0[i_0,j_0]$ contains a $\st(\Lcal_1)$-$\en(\Lcal_2)$-linkage of order $t$ that meets $D_0[j,j_0]$ only in the paths of $\Lcal_2$.
+      Then $D_0[i_0,j_0]$ contains a $\st(\Lcal_1)$-$\en(\Lcal_2)$-linkage of order $t$ that meets $D_0[j,j_0]$ only in $V(\Lcal_2)$.
   \end{enumerate}
   To prove~\zcref[noname]{item:spaced-add}, we note that, by strictness, $v$ lies on an $A(S_e)$-$B(S_e)$-path $Q$ in $S_e$, and so $\{Q[v,\en(Q)]\}$ is a $\{v\}$-$\{\en(Q)\}$-linkage of order~$1$ in $S_e$.
   Moreover, $S_e$ contains an $A(S_e)$-$B(S_e)$-linkage of order $w'$, since $A(S_e)$ is well-linked to $B(S_e)$ in $S_e$.
@@ -6880,7 +6896,7 @@ See \zcref{fig:stage2-spaced} for a sketch of the proof.
   Now let $k<q$, and assume that we have constructed $\Xcal_k$.
   Since $k<q\le w'$, we may apply~\zcref[noname]{item:spaced-add} with $e=e_{k+1}$, $v=x_{k+1}$, and $t=k$.
   Let $T^*$ be the path of the resulting linkage that starts at $x_{k+1}$, and let $\Lcal_2$ consist of its other $k$ paths, which start in $A(S_{e_{k+1}})$.
-  By~\zcref[noname]{item:spaced-join} with $i_0=e_1$, $i=e_k$, $j=j_0=e_{k+1}$, $t=k$, and $\Lcal_1=\Xcal_k$, there is a linkage of order $k$ in $D_0[e_1,e_{k+1}]$ from $\{x_1,\dots,x_k\}$ to $\en(\Lcal_2)$ that meets $S_{e_{k+1}}$ only in the paths of $\Lcal_2$.
+  By~\zcref[noname]{item:spaced-join} with $i_0=e_1$, $i=e_k$, $j=j_0=e_{k+1}$, $t=k$, and $\Lcal_1=\Xcal_k$, there is a linkage of order $k$ in $D_0[e_1,e_{k+1}]$ from $\{x_1,\dots,x_k\}$ to $\en(\Lcal_2)$ that meets $S_{e_{k+1}}$ only in $V(\Lcal_2)$.
   The paths of this linkage avoid $T^*$, which lies in $S_{e_{k+1}}$, so we obtain $\Xcal_{k+1}$ by adding $T^*$ to it.
 
   We now handle $Y$ by the same construction in the reversed base path in $D^\rev$ (see \zcref{lem:reverse}).
@@ -8104,6 +8120,7 @@ Indeed, every other vertex that $Q$ shares with these subgraphs lies before $u$ 
 \end{definition}
 
 Acyclic grids are defined as in \textcite[Section~4, before~(4.5)]{ReedRST96}, and this definition is also used in~\cite[Definition~3.7]{HKMM26a}.
+In~\cite{ReedRST96}, the union of the grid is also required to be acyclic, which follows from conditions~\zcref[noname]{item:s3-W1}--\zcref[noname]{item:s3-W3}.
 In~\cite[Definition~5.3]{KawarabayashiK15}, an acyclic grid is moreover a web, so that its rows are minimal with respect to its columns.
 Condition~\zcref[noname]{item:s3-W2} follows the ordered webs of~\cite[Definition~9.1]{HKMM26a}, in which all rows meet the columns in one common order.
 
@@ -8329,6 +8346,7 @@ These layers correspond to our auxiliary digraphs, and they are strongly connect
 
 \begin{proof}
   \zcref[noname]{item:s3-lift-strong}
+  Note that $\Gamma_i$ has $|\Rcal|=w\ge1$ vertices.
   Let $R$ and $R'$ be distinct references.
   Since $A(S_i)$ is well-linked to $B(S_i)$ in $S_i$, there is a path in $S_i$ from $\st(R_i)$ to $\en(R'_i)$.
   We record the successive references that this path meets and suppress consecutive repetitions.
@@ -9929,6 +9947,9 @@ We are now ready to prove \zcref{thm:grid-main}.
   Hence, by \zcref{thm:stage3}, $D$ contains the cylindrical grid $G_k$ as a butterfly minor.
 \end{proof}
 
+Since, by \zcref{lem:pk-degree}, the polynomial $p$ has degree $20\,031\,568$ and $p(k)$ is a positive integer for every integer $k\ge2$, the proof above shows that \zcref{thm:grid-main} holds with $f(k)=p(k)$ for every integer $k\ge2$.
+In the rest of this article, we use \zcref{thm:grid-main} in this form.
+
 \subsection{Younger's conjecture}\label{sec:main-younger}
 
 In this subsection we deduce from \zcref{thm:grid-main} a polynomial bound for Younger's conjecture (\zcref{cor:younger}).
@@ -10051,6 +10072,7 @@ For digraphs of bounded directed treewidth, we use the following packing-coverin
 
 We remark that the statement of~\cite[Lemma~4.2]{AKKW16} is qualitative, and that the bound $k(w+1)$ is the one given in its proof.
 \textcite[Lemma~1.5]{HKMM26b} restated the lemma with this bound, for butterfly and for topological minors.
+Here, we use butterfly minors as in \zcref{def:butterfly}, which agrees with~\cite[Definition~3.1]{AKKW16}.
 In~\cite[Definition~3.5]{AKKW16}, directed treewidth is defined with the arboreal decompositions of~\cite{Johnson2001}, and in~\cite[Definition~2.10]{HKMM26b} with a variant of them that allows empty bags and has a weaker guarding condition.
 Every arboreal decomposition as in \zcref{def:dtw} is also a decomposition in both senses, of the same width.
 Hence, the directed treewidth used in~\cite{AKKW16,HKMM26b} is at most $\dtw$, and \zcref{prop:akkw} holds with $\dtw$ as in \zcref{def:dtw}.
@@ -10073,7 +10095,8 @@ Combining \zcref{thm:grid-main} with \zcref{prop:akkw}, we obtain the following 
   Then each vertex $v_{i,j}$ with $j>2s$ has in-degree and out-degree one, and we butterfly contract the arc of $C_i$ that leaves it.
   In this way, each block becomes a copy of $G_s$ (see \zcref{fig:strong-pattern-blocks}).
   Since $H$ is a butterfly minor of $G_s$, these blocks contain $k$ pairwise disjoint $H$-models.
-  Hence, by the transitivity of butterfly minors (see \zcref{par:butterfly-compose}), their preimages under the butterfly contractions are $k$ pairwise disjoint $H$-models in $D$.
+  Their preimages under the butterfly contractions are pairwise disjoint, since the preimages of distinct vertices are disjoint.
+  Hence, by the transitivity of butterfly minors (see \zcref{par:butterfly-compose}), these preimages are $k$ pairwise disjoint $H$-models in $D$.
 
   \begin{figure}[ht]
     \centering
@@ -10171,7 +10194,8 @@ A \emph{haven of order $q$} in a digraph $D$ is a function $\beta$ that assigns 
   There is an algorithm that, given a digraph $D$ on $n\ge1$ vertices and an integer $q\ge1$, runs in time $2^{\mathcal{O}(q\log q)}n^{\mathcal{O}(1)}$ and either correctly reports that $D$ has a haven of order $q$ or produces an arboreal decomposition of $D$ of width at most $3q-2$.
 \end{proposition}
 
-The havens of~\cite{CLMS22} are those defined above, and the arboreal decompositions and width of that article are those of \zcref{def:dtw} (see \zcref{rem:clms}).
+The havens of~\cite[Definition~2.9]{CLMS22} are those defined above, and the arboreal decompositions and width of that article are those of \zcref{def:dtw} (see \zcref{rem:clms}).
+Here, as in our definition, strong components are non-empty, as~\cite[Proposition~2.12]{CLMS22}, which is our \zcref{prop:haven-dtw}, requires.
 \textcite{CLMS22} obtained \zcref{prop:clms-width-test} by combining their Theorem~2.17 with their Lemma~2.18.
 Their Theorem~2.17 is a fixed-parameter version of the algorithm that \textcite{Johnson2001} describe after their statement~(4.8).
 The authors of~\cite{Johnson2001} obtained that algorithm from the proof of their statement~(3.3).
@@ -10183,18 +10207,21 @@ We do not discuss whether the grid can be found in polynomial time.
 In this regard, we note that in Stage~1 we apply the Local Lemma in the proof of \zcref{lem:prep-closed}, and, through \zcref{prop:indep-transversal}, in the proof of \zcref{cor:weight}.
 \textcite{LS26} and \textcite{CLNS26} also relied on the Local Lemma for their bramble constructions, and they obtained polynomial-time algorithms for these constructions by using algorithmic versions of it.
 
-The second ingredient is the linkage algorithm of \textcite{Johnson2001}, with the corrections of their addendum~\cite{JRSTadd}.
+The second ingredient is the linkage algorithm of \textcite{Johnson2001}.
+We state it in \zcref{prop:jrst-linkage}, and we then combine the two ingredients in \zcref{thm:long-cycle-algorithm}.
+At the end of this section, we briefly discuss the correctness of~\cite[(4.4)]{Johnson2001} and of the addendum~\cite{JRSTadd} to that article.
 
-\begin{proposition}[{\cite[(4.8), with (4.4), (4.6), and~(4.7)]{Johnson2001}}, corrected in~{\cite{JRSTadd}}]\label{prop:jrst-linkage}
+\begin{proposition}[{\cite[(4.8), with (4.4), (4.6), and~(4.7)]{Johnson2001}} and~{\cite[Theorem~2.19]{CLMS22}}, adjusted running time]\label{prop:jrst-linkage}
   Let $k\ge1$ and $w\ge0$ be fixed integers.
   There is an algorithm that, given a digraph $D$ on $n$ vertices, an arboreal decomposition of $D$ of width at most $w$, and vertices $x_1,y_1,\dots,x_k,y_k$ of $D$, decides whether $D$ has pairwise disjoint paths $Q_1,\dots,Q_k$, where each $Q_i$ is a path from $x_i$ to $y_i$.
-  Its running time is $\mathcal{O}(n^{4k+8w+12})$, where the constant factor depends on $k$ and $w$.
+  Its running time is $\mathcal{O}(n^{4k+12w+23}+n^{c_0})$, where $c_0$ is an absolute constant and the constant factor depends on $k$ and $w$.
 \end{proposition}
 
-In~\cite{Johnson2001}, statement~(4.8) provides this algorithm for fixed $k$ and $w$.
-By statements (4.4), (4.6), and~(4.7) of that article, its running time is $\mathcal{O}(n^{4k+4w'+3})$ for a decomposition of width at most $w'-1$.
-The addendum~\cite{JRSTadd} replaces $k+w'$ by $k+2w'$ in these estimates and adds one to the exponent.
-Hence, the corrected running time is $\mathcal{O}(n^{4k+8w'+4})$, and taking $w'=w+1$ for a decomposition of width at most $w$ gives the running time stated above.
+In~\cite{Johnson2001}, statement~(4.8) provides, for fixed $k$ and $w$, an algorithm for a problem that includes this one, and statements (4.4), (4.6), and~(4.7) of that article bound its running time by $\mathcal{O}(n^{4k+4w'+3})$ for a decomposition of width at most $w'-1$.
+As we explain at the end of this section, this analysis needs a property that the decompositions produced by the width test of \zcref{prop:clms-width-test} have, and so our algorithm first replaces the given decomposition by such a decomposition.
+Since $D$ contains $x_1$, it has at least one vertex, and so we can run this width test with $q=w+2$, in time $\mathcal{O}(n^{c_0})$ by \zcref{prop:clms-width-test}, since $w$ is fixed.
+By \zcref{prop:haven-dtw}, the digraph $D$ has no haven of order $w+2$, since $\dtw(D)\le w$, and so the width test produces an arboreal decomposition of $D$ of width at most $3(w+2)-2=3w+4$.
+We then run the algorithm of~\cite[(4.8)]{Johnson2001} on this decomposition, and taking $w'=3w+5$ gives the running time stated above.
 
 \textcite{LS22} applied the framework of~\cite{Johnson2001} to a relaxation of \textsc{Directed Disjoint Paths} with a global congestion metric, in which at least a prescribed number of vertices must lie on at most a prescribed number of paths.
 They obtained an XP algorithm with the number of pairs and the directed treewidth as parameters.
@@ -10228,6 +10255,7 @@ Like the algorithm in the proof of~\cite[Theorem~3.8]{AKKW16}, which tests wheth
   In this case, we answer yes.
   Otherwise, we obtain an arboreal decomposition of $D'$ of width at most $3(b+1)-2=3b+1$.
   We then run the algorithm of \zcref{prop:jrst-linkage} with this decomposition to decide whether $D'$ has pairwise disjoint paths $Q_1,\dots,Q_k$ such that $Q_i$ is a path from $t_i$ to $s_i$ for every $i\in[k]$.
+  We remark that this decomposition is itself produced by the width test, so we could also run the algorithm of~\cite[(4.8)]{Johnson2001} on it directly (see the end of this section), which would only improve the constant~$c_2$ below.
   If such paths exist, we answer yes.
   Indeed, the paths $Q_i$ avoid the inner vertices of all paths $P_j$.
   Moreover, they are pairwise disjoint, and each $Q_j$ contains $s_j$ and $t_j$, so each $Q_i$ meets $P_1\cup\dots\cup P_k$ only in $s_i$ and $t_i$.
@@ -10237,8 +10265,8 @@ Like the algorithm in the proof of~\cite[Theorem~3.8]{AKKW16}, which tests wheth
   Indeed, if $D$ has $k$ disjoint cycles of length at least $\ell$, then, starting from any vertex of each cycle, the first $\ell$ vertices of the cycle form a path, and these paths form one of the enumerated families.
   The remaining segments of the cycles are paths $Q_i$ of the required kind in $D'$, so this family leads to a yes answer.
 
-  For each family, checking it, building $D'$, and running the width test take time $\mathcal{O}(n^{c_1})$, and the linkage test takes time $\mathcal{O}(n^{4k+8(3b+1)+12})$, where $c_1$ is an absolute constant and the constant factors depend on $k$ and $\ell$.
-  Since $k\ell\ge2$ and $b\ge1$, the decision algorithm runs in time $\mathcal{O}(n^{k\ell+c_1+4k+24b+20})\subseteq\mathcal{O}(n^{c_2(k\ell+b)})$ for an absolute constant $c_2$.
+  For each family, checking it, building $D'$, and running the width test take time $\mathcal{O}(n^{c_1})$, and the linkage test takes time $\mathcal{O}(n^{4k+12(3b+1)+23}+n^{c_0})$, where $c_1\ge\max\{0,c_0\}$ is an absolute constant and the constant factors depend on $k$ and $\ell$.
+  Since $k\ell\ge2$ and $b\ge1$, the decision algorithm runs in time $\mathcal{O}(n^{k\ell+c_1+4k+36b+35})\subseteq\mathcal{O}(n^{c_2(k\ell+b)})$ for an absolute constant $c_2$.
 
   To recover the cycles after a yes answer, we consider the arcs of $D$ one at a time, and we delete an arc whenever the decision algorithm still answers yes after its deletion.
   The property of containing $k$ disjoint cycles of length at least $\ell$ is preserved by adding arcs, so an arc that cannot be deleted never becomes deletable later.
@@ -10269,6 +10297,94 @@ On tournaments, \textsc{Directed Disjoint Paths} is NP-complete when the number 
 \textcite{BangJensenT92} claimed this right after the proof of their Theorem~6.1.
 \textcite{GLS25} found a flaw in their argument, which the authors of~\cite{BangJensenT92} acknowledged, and gave a new proof.
 They also showed that, on semicomplete digraphs, the version with vertex congestion $c$ is fixed-parameter tractable, with the number $k$ of pairs as parameter, when $c>k/2$.
+
+\paragraph{On the correctness of~\cite[(4.4)]{Johnson2001}.}\label{par:jrst-correctness}
+In this paragraph we explain why the algorithm of \zcref{prop:jrst-linkage} runs the linkage algorithm of~\cite{Johnson2001} on a decomposition produced by the width test of \zcref{prop:clms-width-test}.
+As in \zcref{def:dtw}, we write an arboreal decomposition of $D$ as $(Y,(\Theta_e)_{e\in E(Y)},(\Omega_y)_{y\in V(Y)})$.
+We first recall how the width test builds its arboreal decomposition, following the proof of~\cite[Theorem~2.17]{CLMS22}.
+It starts with the trivial decomposition, in which a single vertex of the arborescence carries all of $V(D)$.
+In each iteration, it looks for a leaf $y$ for which $|\Omega_y\cup\bigcup_{e\sim y}\Theta_e|$ is too large, and it stops if there is none.
+Otherwise, let $T$ be the set $\Theta_e$ of the arc $e$ entering $y$, or $T=\emptyset$ if $y$ is the root.
+Unless it stops and reports a haven, the algorithm chooses a set $X$ that meets $\Omega_y$ and satisfies $|X|<|\Omega_y|$, keeps the non-empty set $\Omega_y\cap X$ at $y$, and breaks the rest of $\Omega_y$ into new leaves below $y$.
+Namely, for every strong component $C$ of $D-X$ and every strong component $B$ of $C-T$ with $V(B)\subseteq\Omega_y$, it adds a child $z_B$ of $y$, with $\Omega_{z_B}=V(B)$ and $\Theta_{yz_B}=X\cup(V(C)\cap T)$.
+
+Consider a vertex $y$ of the arborescence of an arboreal decomposition, with outgoing arcs $e_1,\dots,e_d$.
+Let $\Theta^y$ be the union of the sets $\Theta_e$ over the arcs $e$ incident to $y$, and let $S_i$ be the union of the sets $\Omega_z$ over the subtree below $e_i$.
+The linkage algorithm of~\cite[(4.8)]{Johnson2001} processes the arborescence from the leaves to the root, as described in~\cite[(4.4)]{Johnson2001}, and at $y$ it adds the sets $S_1,\dots,S_d$ one at a time.
+For this, the arcs $e_1,\dots,e_d$ must be numbered so that no arc of $D$ has its head in $S_i$ and its tail in $S_j$ for $i<j$.
+Such a numbering exists if every $S_i$ is a strongly connected $\Theta^y$-normal set, that is, the vertex set of a strong component of $D-\Theta^y$, since we may then follow a topological order of these strong components.
+The description of~\cite[(4.4)]{Johnson2001} assumes such a numbering, and the proofs of~\cite[(4.3) and~(4.4)]{Johnson2001} use that every $S_i$ is disjoint from $\Theta^y$.
+However, the decompositions of~\cite{Johnson2001} need not satisfy these assumptions, since a decomposition only requires $S_i$ to be $\Theta_{e_i}$-normal (see \zcref{def:dtw}), so $S_i$ need not be strongly connected and may contain vertices of a set $\Theta_{e_j}$ with $j\ne i$.
+
+The authors of~\cite{Johnson2001} later addressed these two points in the addendum~\cite{JRSTadd}.
+First, the addendum replaces the $\Theta$-normal sets in~\cite[Section~4]{Johnson2001} by sets that may meet $\Theta$, which repairs the proof of~\cite[(4.3)]{Johnson2001} at the price of a larger exponent in the running time.
+Second, it shows that the decomposition may be replaced by what the addendum calls an \emph{arboreal predecomposition}, of at most the same width, which is defined like an arboreal decomposition except that some sets $\Omega_z$ may be empty.
+In this predecomposition, the union of the sets $\Omega_z$ below every arc $e$ is the vertex set of a strong component of $D-\Theta_e$.
+This still does not settle the numbering, since $S_i$ may still contain vertices of a set $\Theta_{e_j}$ with $j\ne i$, as in the small example of \zcref{fig:jrst-example}.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,
+      vx/.style={circle,fill=black,inner sep=0pt,minimum size=4.5pt},
+      darc/.style={-{Stealth[length=5pt]},thick,shorten <=2pt,shorten >=2pt},
+      rarc/.style={darc,termcol},
+      bag/.style={draw=black,thick,rounded corners=3pt,inner sep=3pt,minimum width=1.1cm,minimum height=0.55cm},
+      tarc/.style={-{Stealth[length=5pt]},thick,shorten <=1pt,shorten >=1pt},
+      lbl/.style={font=\small,inner sep=1.5pt},
+      ttl/.style={font=\small}]
+    % (a) the digraph D; the sets S_1 (blue) and S_2 (orange) below the two arcs leaving the root in (b)
+    \begin{scope}[yshift=-0.6cm]
+      \fill[famP!15,rounded corners=6pt] (-0.4,-0.5) rectangle (1.7,0.7);
+      \fill[famQ!18,rounded corners=6pt] (2.2,-0.5) rectangle (4.3,0.7);
+      \node[lbl,text=famP] at (-0.15,0.95) {$S_1$};
+      \node[lbl,text=famQ] at (4.05,0.95) {$S_2$};
+      \node[vx,label={[lbl,label distance=2pt]above:$a'$}] (a1) at (0,0) {};
+      \node[vx,label={[lbl,label distance=2pt]above:$a$}] (a) at (1.3,0) {};
+      \node[vx,label={[lbl,label distance=2pt]above:$b$}] (b) at (2.6,0) {};
+      \node[vx,label={[lbl,label distance=2pt]above:$b'$}] (b1) at (3.9,0) {};
+      \node[vx,label={[lbl]below:$v$}] (v) at (1.95,-1.1) {};
+      \draw[darc] (a) to[bend left=28] (a1);
+      \draw[darc] (a1) to[bend left=28] (a);
+      \draw[darc] (b) to[bend left=28] (b1);
+      \draw[darc] (b1) to[bend left=28] (b);
+      \draw[rarc] (a) to[bend left=28] (b);
+      \draw[rarc] (b) to[bend left=28] (a);
+    \end{scope}
+    \node[ttl] at (1.95,-2.75) {(a) the digraph $D$};
+    % (b) the arboreal decomposition: Omega_z in the boxes, Theta_e next to the arcs
+    \begin{scope}[xshift=8.2cm]
+      \node[bag] (r) at (0,0.3) {$\{v\}$};
+      \node[bag,fill=famP!15] (l) at (-1.5,-0.95) {$\{a'\}$};
+      \node[bag,fill=famP!15] (ll) at (-1.5,-2.2) {$\{a\}$};
+      \node[bag,fill=famQ!18] (q) at (1.5,-0.95) {$\{b'\}$};
+      \node[bag,fill=famQ!18] (qq) at (1.5,-2.2) {$\{b\}$};
+      \draw[tarc] (r) -- node[lbl,above left]{$\{b\}$} (l);
+      \draw[tarc] (l) -- node[lbl,left]{$\{a',b\}$} (ll);
+      \draw[tarc] (r) -- node[lbl,above right]{$\{a\}$} (q);
+      \draw[tarc] (q) -- node[lbl,right]{$\{a,b'\}$} (qq);
+      \node[ttl] at (0,-2.75) {(b) an arboreal decomposition of $D$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{An arboreal decomposition for which the numbering required in~\cite[(4.4)]{Johnson2001} does not exist.
+    (a)~A digraph $D$ with the arcs $aa'$, $a'a$, $bb'$, and $b'b$ (black), the arcs $ab$ and $ba$ (red), and an isolated vertex~$v$.
+    (b)~An arboreal decomposition of $D$ of width~$2$, with the set $\Omega_z$ in each vertex $z$ of the arborescence and the set $\Theta_e$ next to each arc~$e$.
+    For every arc $e$, the union of the sets $\Omega_z$ below $e$ is the vertex set of a strong component of $D-\Theta_e$, as required in~\cite{JRSTadd}, and the decomposition is also nice in the sense of~\cite[Definition~2.4]{CLMS22}.
+  However, the sets $S_1=\{a,a'\}$ (blue) and $S_2=\{b,b'\}$ (orange) below the two arcs leaving the root are joined by the arcs $ab$ and $ba$, so neither numbering of the arcs leaving the root is as required.}
+  \label{fig:jrst-example}
+\end{figure}
+
+For our purposes, this gap is harmless, since the decompositions built by the width test described above have the required property, as the proofs of~\cite[(3.3)]{Johnson2001} and~\cite[Theorem~2.17]{CLMS22} show.
+Indeed, consider an iteration of the width test that refines a leaf $y$, with $T$, $X$, $C$, and $B$ as in its description above.
+Every new set $V(B)$ is disjoint from $T\cup X$, since $B$ is a subgraph of $C-T$ and $C$ is a subgraph of $D-X$.
+The authors of~\cite{CLMS22} make this observation right after verifying their property~(P2), which bounds the sizes of the new sets $\Theta_e$, and the proof of~\cite[(3.3), p.~147]{Johnson2001} contains the same remark.
+Since $|X|<|\Omega_y|$, the vertex $y$ receives at least one child, and so $T\cup X=\Theta^y$.
+Moreover, every strongly connected subgraph of $D-\Theta^y$ that meets $B$ lies in $C-T$, and hence in $B$, so $V(B)$ is the vertex set of a strong component of $D-\Theta^y$.
+Later iterations change neither the sets $\Theta_e$ of the arcs incident to $y$ nor the union of the sets $\Omega_z$ below the arc $yz_B$, and so the final decomposition has the required property at every vertex.
+We remark that this property does not follow from the statement of~\cite[Theorem~2.17]{CLMS22}, which only guarantees a nice decomposition in the sense of~\cite[Definition~2.4]{CLMS22}, since the decomposition of \zcref{fig:jrst-example} is nice.
+For a decomposition with the required property, the analysis of~\cite{Johnson2001} applies as written, without the corrections of~\cite{JRSTadd}.
+The only price is in the running time, since the width test may increase the width from $w$ to $3w+4$.
+Hence, the bound $\mathcal{O}(n^{4k+4w+7})$ that the analysis of~\cite{Johnson2001} gives for width $w$ becomes $\mathcal{O}(n^{4k+12w+23}+n^{c_0})$ in \zcref{prop:jrst-linkage}, whose exponent is still linear in $k+w$.
+The authors of~\cite{Johnson2001} make the same adjustment after their statement~(4.8), for digraphs given without a decomposition.
 \printbibliography
 
 \end{document}
